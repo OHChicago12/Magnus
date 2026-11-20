@@ -1,0 +1,137 @@
+2026-11-17 19:48:41,776	INFO worker.py:2024 -- Started a local Ray instance.
+2026-11-17 19:48:42,450	WARNING train_memory_experiment.py:129 -- DeprecationWarning: `build` has been deprecated. Use `AlgorithmConfig.build_algo` instead. This will raise an error in the future!
+2026-11-17 19:48:42,450	WARNING algorithm_config.py:5160 -- You are running PPO on the new API stack! This is the new default behavior for this algorithm. If you don't want to use the new API stack, set `config.api_stack(enable_rl_module_and_learner=False,enable_env_runner_and_connector_v2=False)`. For a detailed migration guide, see here: https://docs.ray.io/en/master/rllib/new-api-stack-migration-guide.html
+[2026-11-17 19:48:42,944 E 95271 28337369] core_worker.cc:2330: Actor with class name: 'SingleAgentEnvRunner' and ID: '64b346994d85a0ed0439033901000000' has constructor arguments in the object store and max_restarts > 0. If the arguments in the object store go out of scope or are lost, the actor restart will fail. See https://github.com/ray-project/ray/issues/53727 for more details.
+[36m(SingleAgentEnvRunner pid=95323)[0m DeprecationWarning: `RLModule(config=[RLModuleConfig object])` has been deprecated. Use `RLModule(observation_space=.., action_space=.., inference_only=.., model_config=.., catalog_class=..)` instead. This will raise an error in the future!
+2026-11-17 19:48:45,853	WARNING rl_module.py:463 -- DeprecationWarning: `RLModule(config=[RLModuleConfig object])` has been deprecated. Use `RLModule(observation_space=.., action_space=.., inference_only=.., model_config=.., catalog_class=..)` instead. This will raise an error in the future!
+2026-11-17 19:48:45,897	WARNING util.py:62 -- Install gputil for GPU system monitoring.
+[36m(SingleAgentEnvRunner pid=95323)[0m /Users/olive/Magnus/venv/lib/python3.14/site-packages/gymnasium/utils/passive_env_checker.py:167: DeprecationWarning: [33mWARN: Current gymnasium version requires that `Env.reset` can be passed a `seed` instead of using `Env.seed` for resetting the environment random number generator.[0m
+[36m(SingleAgentEnvRunner pid=95323)[0m   logger.deprecation(
+[36m(SingleAgentEnvRunner pid=95323)[0m /Users/olive/Magnus/venv/lib/python3.14/site-packages/gymnasium/utils/passive_env_checker.py:180: DeprecationWarning: [33mWARN: Current gymnasium version requires that `Env.reset` can be passed `options` to allow the environment initialisation to be passed additional information.[0m
+[36m(SingleAgentEnvRunner pid=95323)[0m   logger.deprecation(
+[36m(SingleAgentEnvRunner pid=95323)[0m 
+[36m(SingleAgentEnvRunner pid=95323)[0m 
+[36m(SingleAgentEnvRunner pid=95323)[0m      JSBSim Flight Dynamics Model v1.3.1 [GitHub build 1837/commit 3b25f25e49b42d0489c04ac805674fc1450ca579] May 17 2026 14:39:40
+[36m(SingleAgentEnvRunner pid=95323)[0m             [JSBSim-ML v2.0]
+[36m(SingleAgentEnvRunner pid=95323)[0m 
+[36m(SingleAgentEnvRunner pid=95323)[0m JSBSim startup beginning ...
+[36m(SingleAgentEnvRunner pid=95323)[0m 
+[36m(SingleAgentEnvRunner pid=95329)[0m 
+[36m(SingleAgentEnvRunner pid=95329)[0m 
+[36m(SingleAgentEnvRunner pid=95329)[0m 
+[36m(SingleAgentEnvRunner pid=95329)[0m 
+[36m(SingleAgentEnvRunner pid=95324)[0m 
+[36m(SingleAgentEnvRunner pid=95324)[0m 
+[36m(SingleAgentEnvRunner pid=95324)[0m 
+[36m(SingleAgentEnvRunner pid=95324)[0m 
+[36m(SingleAgentEnvRunner pid=95325)[0m 
+[36m(SingleAgentEnvRunner pid=95325)[0m 
+[36m(SingleAgentEnvRunner pid=95325)[0m 
+[36m(SingleAgentEnvRunner pid=95325)[0m 
+[36m(SingleAgentEnvRunner pid=95322)[0m 
+[36m(SingleAgentEnvRunner pid=95322)[0m 
+[36m(SingleAgentEnvRunner pid=95322)[0m 
+[36m(SingleAgentEnvRunner pid=95322)[0m 
+[36m(SingleAgentEnvRunner pid=95326)[0m 
+[36m(SingleAgentEnvRunner pid=95326)[0m 
+[36m(SingleAgentEnvRunner pid=95326)[0m 
+[36m(SingleAgentEnvRunner pid=95326)[0m 
+[36m(SingleAgentEnvRunner pid=95328)[0m 
+[36m(SingleAgentEnvRunner pid=95328)[0m 
+[36m(SingleAgentEnvRunner pid=95328)[0m 
+[36m(SingleAgentEnvRunner pid=95328)[0m 
+[36m(SingleAgentEnvRunner pid=95327)[0m 
+[36m(SingleAgentEnvRunner pid=95327)[0m 
+[36m(SingleAgentEnvRunner pid=95327)[0m 
+[36m(SingleAgentEnvRunner pid=95327)[0m 
+[memory8] iter 20 return -594.2705589849121
+[memory8] iter 40 return -129.99850421485803
+[memory8] iter 60 return -78.99727910146396
+[memory8] iter 80 return -235.72415374923082
+[memory8] iter 100 return -155.5229479962484
+[memory8] iter 120 return -293.8222856459901
+[memory8] iter 140 return -24.783292032289083
+[memory8] iter 160 return -55.402595558218536
+[memory8] iter 180 return -39.247031704158104
+[memory8] iter 200 return -52.43144863919552
+[memory8] iter 220 return -93.34873936225648
+[memory8] iter 240 return -108.56063136634717
+[memory8] iter 260 return -77.9084348250745
+[memory8] iter 280 return -142.81862133651876
+[memory8] iter 300 return -60.10782375673227
+[memory8] iter 320 return -81.37853932538343
+[memory8] iter 340 return -45.073539050028785
+[memory8] iter 360 return -33.900385186904
+[memory8] iter 380 return -82.31799249305493
+[memory8] iter 400 return -77.59244245676079
+[memory8] iter 420 return -47.993716392031786
+[memory8] iter 440 return -44.76653438489146
+[memory8] iter 460 return -41.85031765832131
+[memory8] iter 480 return -76.35531091172103
+[memory8] iter 500 return -37.25506570851307
+[memory8] iter 520 return -58.29439404712438
+[memory8] iter 540 return -35.243513923386736
+[memory8] iter 560 return -146.02887321622052
+[memory8] iter 580 return -49.276560721049705
+[memory8] iter 600 return -66.48742316603406
+[memory8] iter 620 return -65.70680300363085
+[memory8] iter 640 return -101.3462963488168
+[memory8] iter 660 return -60.45532833295424
+[memory8] iter 680 return -47.928992210616876
+[memory8] iter 700 return -84.10284971335221
+[memory8] iter 720 return -92.58270846086394
+[memory8] iter 740 return -65.8630276997352
+[memory8] iter 760 return -93.71614505698659
+[memory8] iter 780 return -87.71062471576487
+[memory8] iter 800 return -58.46763891259001
+[memory8] iter 820 return -71.26371722313405
+[memory8] iter 840 return -69.35242803825649
+[memory8] iter 860 return -70.94367775868557
+[memory8] iter 880 return -59.58663469502194
+[memory8] iter 900 return -81.67817474597777
+[memory8] iter 920 return -89.36513279125921
+[memory8] iter 940 return -100.08895750585003
+[memory8] iter 960 return -99.61102598371605
+[memory8] iter 980 return -82.70125139345015
+[memory8] iter 1000 return -106.7327128025106
+[memory8] iter 1020 return -79.1188932872857
+[memory8] iter 1040 return -75.7523251836488
+[memory8] iter 1060 return -31.059345338809962
+[memory8] iter 1080 return -96.64126325479856
+[memory8] iter 1100 return -43.66409397184591
+[memory8] iter 1120 return -102.57024241018863
+[memory8] iter 1140 return -40.24930283015257
+[memory8] iter 1160 return -52.87055567032378
+[memory8] iter 1180 return -62.489498757134484
+[memory8] iter 1200 return -69.11242405142866
+
+
+     JSBSim Flight Dynamics Model v1.3.1 [GitHub build 1837/commit 3b25f25e49b42d0489c04ac805674fc1450ca579] May 17 2026 14:39:40
+            [JSBSim-ML v2.0]
+
+JSBSim startup beginning ...
+
+[memory8] c172p_rc: 100/100 recovered  {'recovered': 100}
+[memory8] c182: 100/100 recovered  {'recovered': 100}
+[memory8] pa28: 100/100 recovered  {'recovered': 100}
+[memory8] pc7: 98/100 recovered  {'recovered': 98, 'unrecoverable_attitude': 2}
+[memory8] J3Cub: 100/100 recovered  {'recovered': 100}
+[memory8] c310: 100/100 recovered  {'recovered': 100}
+[memory8] t6texan2: 28/100 recovered  {'crashed': 72, 'recovered': 28}
+
+Recovered / n (test planes = never seen in training)
+plane         memory8
+c172p_rc      100/100  (train)
+c182          100/100  (train)
+pa28          100/100  (train)
+pc7            98/100  (train)
+J3Cub         100/100  (test)
+c310          100/100  (test)
+t6texan2       28/100  (test)
+[36m(SingleAgentEnvRunner pid=95328)[0m DeprecationWarning: `RLModule(config=[RLModuleConfig object])` has been deprecated. Use `RLModule(observation_space=.., action_space=.., inference_only=.., model_config=.., catalog_class=..)` instead. This will raise an error in the future![32m [repeated 7x across cluster][0m
+[36m(SingleAgentEnvRunner pid=95327)[0m /Users/olive/Magnus/venv/lib/python3.14/site-packages/gymnasium/utils/passive_env_checker.py:167: DeprecationWarning: [33mWARN: Current gymnasium version requires that `Env.reset` can be passed a `seed` instead of using `Env.seed` for resetting the environment random number generator.[0m[32m [repeated 7x across cluster][0m
+[36m(SingleAgentEnvRunner pid=95327)[0m   logger.deprecation([32m [repeated 14x across cluster][0m
+[36m(SingleAgentEnvRunner pid=95327)[0m /Users/olive/Magnus/venv/lib/python3.14/site-packages/gymnasium/utils/passive_env_checker.py:180: DeprecationWarning: [33mWARN: Current gymnasium version requires that `Env.reset` can be passed `options` to allow the environment initialisation to be passed additional information.[0m[32m [repeated 7x across cluster][0m
+[36m(SingleAgentEnvRunner pid=95327)[0m      JSBSim Flight Dynamics Model v1.3.1 [GitHub build 1837/commit 3b25f25e49b42d0489c04ac805674fc1450ca579] May 17 2026 14:39:40[32m [repeated 7x across cluster] (Ray deduplicates logs by default. Set RAY_DEDUP_LOGS=0 to disable log deduplication, or see https://docs.ray.io/en/master/ray-observability/user-guides/configure-logging.html#log-deduplication for more options.)[0m
+[36m(SingleAgentEnvRunner pid=95327)[0m             [JSBSim-ML v2.0][32m [repeated 7x across cluster][0m
+[36m(SingleAgentEnvRunner pid=95327)[0m JSBSim startup beginning ...[32m [repeated 7x across cluster][0m

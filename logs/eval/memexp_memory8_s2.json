@@ -1,0 +1,62 @@
+{
+  "memory8": {
+    "train_planes": {
+      "c172p_rc": {
+        "recovered": 100,
+        "n": 100,
+        "outcomes": {
+          "recovered": 100
+        }
+      },
+      "c182": {
+        "recovered": 100,
+        "n": 100,
+        "outcomes": {
+          "recovered": 100
+        }
+      },
+      "pa28": {
+        "recovered": 100,
+        "n": 100,
+        "outcomes": {
+          "recovered": 100
+        }
+      },
+      "pc7": {
+        "recovered": 49,
+        "n": 100,
+        "outcomes": {
+          "unrecoverable_attitude": 50,
+          "recovered": 49,
+          "sim_blowup": 1
+        }
+      }
+    },
+    "test_planes": {
+      "J3Cub": {
+        "recovered": 100,
+        "n": 100,
+        "outcomes": {
+          "recovered": 100
+        }
+      },
+      "c310": {
+        "recovered": 100,
+        "n": 100,
+        "outcomes": {
+          "recovered": 100
+        }
+      },
+      "t6texan2": {
+        "recovered": 85,
+        "n": 100,
+        "outcomes": {
+          "truncated": 10,
+          "recovered": 85,
+          "unrecoverable_attitude": 3,
+          "crashed": 2
+        }
+      }
+    }
+  }
+}

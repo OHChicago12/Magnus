@@ -21,13 +21,24 @@ from ray.tune.registry import register_env
 sys.path.insert(0, os.getcwd())
 from envs.multi_plane_env import MultiPlaneEnv
 
-TRAIN_PLANES = ["c172p_rc", "c182", "pa28", "pc7"]
-TEST_PLANES = ["J3Cub", "c310", "t6texan2"]
+TRAIN_PLANES = ["c172p_rc", "c182", "pa28", "pc7", "p51d", "DHC6", "Camel"]
+TEST_PLANES = ["J3Cub", "c310", "t6texan2", "L410", "wrightFlyer1903"]
 HISTORY = {"control": 1, "memory": 32, "memory8": 8}
 
 # Copy the rest of your v4 settings from train_ppo_rc.py (servo lag, spawn ranges, etc.)
-ENV_KWARGS = dict(departed_start_prob=1.0)
-
+ENV_KWARGS = dict(
+    departed_start_prob=1.0,
+    agent_hz=60,
+    initial_altitude_ft=500, altitude_randomization_ft=100,
+    initial_airspeed_kts=30, airspeed_randomization_kts=4,
+    departed_airspeed_range_kts=(12, 18),
+    departed_yaw_rate_range=(1.5, 3.0),
+    departed_alpha_range_deg=(16, 35),
+    departed_bank_range_deg=(0, 90),
+    wind_randomization_fps=4,
+    servo_tau_s=0.03, servo_rate_per_s=24.0,
+    airframe_dr=True,
+)
 
 class HistoryWrapper(gym.Wrapper):
     """Plain rolling buffer of the last n steps. Each step = obs + the action that produced it.
@@ -108,7 +119,7 @@ def train(name, args):
         .environment("magnus_multi", env_config={
             "planes": TRAIN_PLANES,
             "history": hist,
-            "perturb": {"max_latency": 2, "max_noise": 1.0} if args.perturb else None,
+            "perturb": {"max_latency": 6, "max_noise": 1.0} if args.perturb else None,
         })
         .env_runners(num_env_runners=args.workers)
         .training(train_batch_size=args.batch, lr=3e-4)
@@ -134,7 +145,7 @@ def evaluate(algo, name, planes, args):
     out = {}
     for plane in planes:
         env = make_env({"planes": [plane], "history": hist,
-                "perturb": {"max_latency": 2, "max_noise": 1.0} if args.perturb else None})
+                "perturb": {"max_latency": 6, "max_noise": 1.0} if args.perturb else None})
         low, high = env.action_space.low, env.action_space.high
         ad = env.ad
         counts = collections.Counter()

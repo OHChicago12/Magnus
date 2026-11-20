@@ -1,0 +1,58 @@
+{
+  "1000": {
+    "control": {
+      "clean": {
+        "J3Cub": 5,
+        "c310": 5,
+        "t6texan2": 5
+      },
+      "latency4": {
+        "J3Cub": 5,
+        "c310": 5,
+        "t6texan2": 1
+      },
+      "latency6": {
+        "J3Cub": 5,
+        "c310": 5,
+        "t6texan2": 0
+      },
+      "noise2.0": {
+        "J3Cub": 3,
+        "c310": 5,
+        "t6texan2": 5
+      },
+      "noise4.0": {
+        "J3Cub": 2,
+        "c310": 5,
+        "t6texan2": 3
+      }
+    },
+    "memory8": {
+      "clean": {
+        "J3Cub": 5,
+        "c310": 5,
+        "t6texan2": 5
+      },
+      "latency4": {
+        "J3Cub": 5,
+        "c310": 5,
+        "t6texan2": 4
+      },
+      "latency6": {
+        "J3Cub": 5,
+        "c310": 5,
+        "t6texan2": 1
+      },
+      "noise2.0": {
+        "J3Cub": 5,
+        "c310": 5,
+        "t6texan2": 5
+      },
+      "noise4.0": {
+        "J3Cub": 5,
+        "c310": 5,
+        "t6texan2": 1
+      }
+    }
+  }
+}

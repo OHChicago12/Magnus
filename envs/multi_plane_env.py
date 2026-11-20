@@ -70,7 +70,7 @@ def _mul(value, f):
     return float(value) * f
 
 
-def plane_config(name, base):
+def plane_config(name, base, dr=None):
     """Returns (config for this plane, tau, sim steps per agent step)."""
     dt = base.get("dt", 1.0 / 120.0)
     ref_steps = max(1, int(round(1.0 / (base.get("agent_hz", 60) * dt))))
@@ -89,7 +89,7 @@ def plane_config(name, base):
         cfg[k] = _mul(base.get(k, _DEFAULTS[k]), 1.0 / tau)
     for k in _TIMES_TAU_SQ:
         cfg[k] = _mul(base.get(k, _DEFAULTS[k]), tau * tau)
-    cfg["airframe_dr"] = None   # airframe randomization is only set up for the RC plane
+    cfg["airframe_dr"] = dr
     return cfg, tau, steps
 
 
@@ -114,9 +114,10 @@ class MultiPlaneEnv(gym.Env):
     def __init__(self, config=None):
         cfg = dict(config or {})
         self.planes = list(cfg.pop("planes", [RC_PLANE, "c182", "pa28"]))
+        dr_planes = cfg.pop("airframe_dr_planes", {})
         self.envs, self.taus, self.steps = {}, {}, {}
         for name in self.planes:
-            pcfg, tau, steps = plane_config(name, cfg)
+            pcfg, tau, steps = plane_config(name, cfg, dr_planes.get(name))
             self.envs[name] = _ScaledPlaneEnv(pcfg, tau)
             self.taus[name], self.steps[name] = tau, steps
         first = self.envs[self.planes[0]]
@@ -161,7 +162,7 @@ if __name__ == "__main__":
         "departed_airspeed_range_kts": (12, 18),
         "vc_drop_prob": 0.0,
     }
-    names = [n for n in ["c172p_rc", "c182", "pa28", "J3Cub", "c310"]]
+    names = ["L17", "p51d", "DHC6", "Camel", "L410", "dr1", "wrightFlyer1903"]
     print(f"{'plane':9} {'span_ft':>8} {'steps':>6} {'tau':>5} {'start_vc':>9} {'engines':>8}  thrust_lb_per_engine")
     for name in names:
         if not os.path.isdir(os.path.join(jsbsim.get_default_root_dir(), "aircraft", name)):

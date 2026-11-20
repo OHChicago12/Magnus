@@ -105,6 +105,7 @@ class AirframeVariant:
         c = dict(DEFAULTS)
         if isinstance(cfg, dict):
             c.update(cfg)
+        fixed = c.get("fixed")  # e.g. {"mass": 1.74, "iyy": 1.45}: no randomness
 
         def u(w):
             return float(rng.uniform(1.0 - w, 1.0 + w))
@@ -114,31 +115,40 @@ class AirframeVariant:
 
         mb = root.find("mass_balance")
         if mb is not None:
-            m = u(c["mass"])
+            m = float(fixed.get("mass", 1.0)) if fixed is not None else u(c["mass"])
             params["mass"] = m
             _mul(mb, "emptywt", m)
             for ax in ("ixx", "iyy", "izz"):
-                k = m * u(c["inertia"])
+                if fixed is not None:
+                    k = m * float(fixed.get(ax, 1.0))
+                else:
+                    k = m * u(c["inertia"])
                 params[ax] = k
                 _mul(mb, ax, k)
-            for loc in mb.findall("location"):
-                if loc.get("name") == "CG" and loc.get("unit", "IN").upper() == "IN":
-                    dx = float(rng.uniform(-c["cg_x_in"], c["cg_x_in"]))
-                    dz = float(rng.uniform(-c["cg_z_in"], c["cg_z_in"]))
-                    for tag, d in (("x", dx), ("z", dz)):
-                        el = loc.find(tag)
-                        if el is not None and el.text is not None:
-                            el.text = repr(float(el.text) + d)
-                    params["cg_dx_in"] = dx
-                    params["cg_dz_in"] = dz
+            if fixed is None:
+                for loc in mb.findall("location"):
+                    if loc.get("name") == "CG" and loc.get("unit", "IN").upper() == "IN":
+                        dx = float(rng.uniform(-c["cg_x_in"], c["cg_x_in"]))
+                        dz = float(rng.uniform(-c["cg_z_in"], c["cg_z_in"]))
+                        for tag, d in (("x", dx), ("z", dz)):
+                            el = loc.find(tag)
+                            if el is not None and el.text is not None:
+                                el.text = repr(float(el.text) + d)
+                        params["cg_dx_in"] = dx
+                        params["cg_dz_in"] = dz
 
         scaled = {}
-        for names, key in ((AUTHORITY, "authority"), (DAMPING, "damping"),
-                           (STABILITY, "stability")):
-            for n in names:
-                k = u(c[key])
-                if _scale_function(root, n, k):
-                    scaled[n] = k
+        if fixed is None:
+            for names, key in ((AUTHORITY, "authority"), (DAMPING, "damping"),
+                               (STABILITY, "stability")):
+                for n in names:
+                    k = u(c[key])
+                    if _scale_function(root, n, k):
+                        scaled[n] = k
+        else:
+            for n, k in fixed.get("coef", {}).items():
+                if _scale_function(root, n, float(k)):
+                    scaled[n] = float(k)
         params["coef"] = scaled
 
         path = os.path.join(self.dir, self.name + ".xml")

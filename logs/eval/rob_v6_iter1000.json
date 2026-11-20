@@ -1,0 +1,584 @@
+{
+  "1000": {
+    "control_v6rob_s1": {
+      "clean": {
+        "J3Cub": 50,
+        "c310": 50,
+        "t6texan2": 24
+      },
+      "latency4": {
+        "J3Cub": 50,
+        "c310": 50,
+        "t6texan2": 23
+      },
+      "latency6": {
+        "J3Cub": 50,
+        "c310": 50,
+        "t6texan2": 21
+      },
+      "latency8": {
+        "J3Cub": 50,
+        "c310": 50,
+        "t6texan2": 21
+      },
+      "noise2.0": {
+        "J3Cub": 48,
+        "c310": 48,
+        "t6texan2": 9
+      },
+      "noise4.0": {
+        "J3Cub": 33,
+        "c310": 43,
+        "t6texan2": 7
+      }
+    },
+    "control_v6rob_s2": {
+      "clean": {
+        "J3Cub": 50,
+        "c310": 50,
+        "t6texan2": 25
+      },
+      "latency4": {
+        "J3Cub": 50,
+        "c310": 50,
+        "t6texan2": 32
+      },
+      "latency6": {
+        "J3Cub": 50,
+        "c310": 50,
+        "t6texan2": 28
+      },
+      "latency8": {
+        "J3Cub": 50,
+        "c310": 50,
+        "t6texan2": 18
+      },
+      "noise2.0": {
+        "J3Cub": 50,
+        "c310": 50,
+        "t6texan2": 10
+      },
+      "noise4.0": {
+        "J3Cub": 50,
+        "c310": 50,
+        "t6texan2": 7
+      }
+    },
+    "control_v6rob_s3": {
+      "clean": {
+        "J3Cub": 50,
+        "c310": 49,
+        "t6texan2": 44
+      },
+      "latency4": {
+        "J3Cub": 50,
+        "c310": 48,
+        "t6texan2": 23
+      },
+      "latency6": {
+        "J3Cub": 50,
+        "c310": 49,
+        "t6texan2": 11
+      },
+      "latency8": {
+        "J3Cub": 50,
+        "c310": 48,
+        "t6texan2": 20
+      },
+      "noise2.0": {
+        "J3Cub": 50,
+        "c310": 36,
+        "t6texan2": 41
+      },
+      "noise4.0": {
+        "J3Cub": 31,
+        "c310": 41,
+        "t6texan2": 32
+      }
+    },
+    "memory8_v6rob_s1": {
+      "clean": {
+        "J3Cub": 50,
+        "c310": 50,
+        "t6texan2": 10
+      },
+      "latency4": {
+        "J3Cub": 50,
+        "c310": 50,
+        "t6texan2": 12
+      },
+      "latency6": {
+        "J3Cub": 50,
+        "c310": 50,
+        "t6texan2": 13
+      },
+      "latency8": {
+        "J3Cub": 50,
+        "c310": 50,
+        "t6texan2": 16
+      },
+      "noise2.0": {
+        "J3Cub": 50,
+        "c310": 50,
+        "t6texan2": 12
+      },
+      "noise4.0": {
+        "J3Cub": 50,
+        "c310": 50,
+        "t6texan2": 10
+      }
+    },
+    "memory8_v6rob_s2": {
+      "clean": {
+        "J3Cub": 50,
+        "c310": 50,
+        "t6texan2": 32
+      },
+      "latency4": {
+        "J3Cub": 50,
+        "c310": 50,
+        "t6texan2": 33
+      },
+      "latency6": {
+        "J3Cub": 50,
+        "c310": 50,
+        "t6texan2": 34
+      },
+      "latency8": {
+        "J3Cub": 50,
+        "c310": 50,
+        "t6texan2": 34
+      },
+      "noise2.0": {
+        "J3Cub": 50,
+        "c310": 50,
+        "t6texan2": 14
+      },
+      "noise4.0": {
+        "J3Cub": 50,
+        "c310": 50,
+        "t6texan2": 13
+      }
+    },
+    "memory8_v6rob_s3": {
+      "clean": {
+        "J3Cub": 50,
+        "c310": 50,
+        "t6texan2": 10
+      },
+      "latency4": {
+        "J3Cub": 50,
+        "c310": 50,
+        "t6texan2": 11
+      },
+      "latency6": {
+        "J3Cub": 50,
+        "c310": 50,
+        "t6texan2": 10
+      },
+      "latency8": {
+        "J3Cub": 50,
+        "c310": 50,
+        "t6texan2": 12
+      },
+      "noise2.0": {
+        "J3Cub": 28,
+        "c310": 50,
+        "t6texan2": 8
+      },
+      "noise4.0": {
+        "J3Cub": 28,
+        "c310": 50,
+        "t6texan2": 7
+      }
+    }
+  },
+  "2000": {
+    "control_v6rob_s1": {
+      "clean": {
+        "J3Cub": 50,
+        "c310": 50,
+        "t6texan2": 32
+      },
+      "latency4": {
+        "J3Cub": 50,
+        "c310": 50,
+        "t6texan2": 29
+      },
+      "latency6": {
+        "J3Cub": 50,
+        "c310": 50,
+        "t6texan2": 29
+      },
+      "latency8": {
+        "J3Cub": 50,
+        "c310": 50,
+        "t6texan2": 27
+      },
+      "noise2.0": {
+        "J3Cub": 47,
+        "c310": 50,
+        "t6texan2": 18
+      },
+      "noise4.0": {
+        "J3Cub": 35,
+        "c310": 40,
+        "t6texan2": 8
+      }
+    },
+    "control_v6rob_s2": {
+      "clean": {
+        "J3Cub": 50,
+        "c310": 50,
+        "t6texan2": 14
+      },
+      "latency4": {
+        "J3Cub": 50,
+        "c310": 50,
+        "t6texan2": 18
+      },
+      "latency6": {
+        "J3Cub": 50,
+        "c310": 50,
+        "t6texan2": 21
+      },
+      "latency8": {
+        "J3Cub": 50,
+        "c310": 50,
+        "t6texan2": 17
+      },
+      "noise2.0": {
+        "J3Cub": 50,
+        "c310": 50,
+        "t6texan2": 8
+      },
+      "noise4.0": {
+        "J3Cub": 50,
+        "c310": 50,
+        "t6texan2": 7
+      }
+    },
+    "control_v6rob_s3": {
+      "clean": {
+        "J3Cub": 50,
+        "c310": 47,
+        "t6texan2": 37
+      },
+      "latency4": {
+        "J3Cub": 50,
+        "c310": 46,
+        "t6texan2": 22
+      },
+      "latency6": {
+        "J3Cub": 50,
+        "c310": 46,
+        "t6texan2": 14
+      },
+      "latency8": {
+        "J3Cub": 50,
+        "c310": 46,
+        "t6texan2": 17
+      },
+      "noise2.0": {
+        "J3Cub": 50,
+        "c310": 13,
+        "t6texan2": 41
+      },
+      "noise4.0": {
+        "J3Cub": 43,
+        "c310": 32,
+        "t6texan2": 42
+      }
+    },
+    "memory8_v6rob_s1": {
+      "clean": {
+        "J3Cub": 50,
+        "c310": 50,
+        "t6texan2": 11
+      },
+      "latency4": {
+        "J3Cub": 50,
+        "c310": 50,
+        "t6texan2": 16
+      },
+      "latency6": {
+        "J3Cub": 50,
+        "c310": 50,
+        "t6texan2": 20
+      },
+      "latency8": {
+        "J3Cub": 50,
+        "c310": 50,
+        "t6texan2": 20
+      },
+      "noise2.0": {
+        "J3Cub": 50,
+        "c310": 50,
+        "t6texan2": 15
+      },
+      "noise4.0": {
+        "J3Cub": 50,
+        "c310": 50,
+        "t6texan2": 13
+      }
+    },
+    "memory8_v6rob_s2": {
+      "clean": {
+        "J3Cub": 50,
+        "c310": 50,
+        "t6texan2": 23
+      },
+      "latency4": {
+        "J3Cub": 50,
+        "c310": 50,
+        "t6texan2": 29
+      },
+      "latency6": {
+        "J3Cub": 50,
+        "c310": 50,
+        "t6texan2": 27
+      },
+      "latency8": {
+        "J3Cub": 50,
+        "c310": 50,
+        "t6texan2": 26
+      },
+      "noise2.0": {
+        "J3Cub": 50,
+        "c310": 50,
+        "t6texan2": 13
+      },
+      "noise4.0": {
+        "J3Cub": 50,
+        "c310": 50,
+        "t6texan2": 9
+      }
+    },
+    "memory8_v6rob_s3": {
+      "clean": {
+        "J3Cub": 50,
+        "c310": 50,
+        "t6texan2": 9
+      },
+      "latency4": {
+        "J3Cub": 50,
+        "c310": 50,
+        "t6texan2": 9
+      },
+      "latency6": {
+        "J3Cub": 50,
+        "c310": 50,
+        "t6texan2": 9
+      },
+      "latency8": {
+        "J3Cub": 50,
+        "c310": 50,
+        "t6texan2": 9
+      },
+      "noise2.0": {
+        "J3Cub": 41,
+        "c310": 50,
+        "t6texan2": 8
+      },
+      "noise4.0": {
+        "J3Cub": 32,
+        "c310": 50,
+        "t6texan2": 9
+      }
+    }
+  },
+  "3000": {
+    "control_v6rob_s1": {
+      "clean": {
+        "J3Cub": 50,
+        "c310": 50,
+        "t6texan2": 28
+      },
+      "latency4": {
+        "J3Cub": 50,
+        "c310": 49,
+        "t6texan2": 27
+      },
+      "latency6": {
+        "J3Cub": 50,
+        "c310": 50,
+        "t6texan2": 27
+      },
+      "latency8": {
+        "J3Cub": 50,
+        "c310": 50,
+        "t6texan2": 29
+      },
+      "noise2.0": {
+        "J3Cub": 48,
+        "c310": 49,
+        "t6texan2": 10
+      },
+      "noise4.0": {
+        "J3Cub": 41,
+        "c310": 43,
+        "t6texan2": 4
+      }
+    },
+    "control_v6rob_s2": {
+      "clean": {
+        "J3Cub": 50,
+        "c310": 50,
+        "t6texan2": 9
+      },
+      "latency4": {
+        "J3Cub": 50,
+        "c310": 50,
+        "t6texan2": 16
+      },
+      "latency6": {
+        "J3Cub": 50,
+        "c310": 50,
+        "t6texan2": 15
+      },
+      "latency8": {
+        "J3Cub": 50,
+        "c310": 50,
+        "t6texan2": 9
+      },
+      "noise2.0": {
+        "J3Cub": 50,
+        "c310": 50,
+        "t6texan2": 5
+      },
+      "noise4.0": {
+        "J3Cub": 50,
+        "c310": 50,
+        "t6texan2": 2
+      }
+    },
+    "control_v6rob_s3": {
+      "clean": {
+        "J3Cub": 50,
+        "c310": 50,
+        "t6texan2": 34
+      },
+      "latency4": {
+        "J3Cub": 50,
+        "c310": 49,
+        "t6texan2": 21
+      },
+      "latency6": {
+        "J3Cub": 50,
+        "c310": 49,
+        "t6texan2": 12
+      },
+      "latency8": {
+        "J3Cub": 50,
+        "c310": 50,
+        "t6texan2": 14
+      },
+      "noise2.0": {
+        "J3Cub": 50,
+        "c310": 29,
+        "t6texan2": 33
+      },
+      "noise4.0": {
+        "J3Cub": 45,
+        "c310": 39,
+        "t6texan2": 33
+      }
+    },
+    "memory8_v6rob_s1": {
+      "clean": {
+        "J3Cub": 50,
+        "c310": 50,
+        "t6texan2": 11
+      },
+      "latency4": {
+        "J3Cub": 50,
+        "c310": 50,
+        "t6texan2": 16
+      },
+      "latency6": {
+        "J3Cub": 50,
+        "c310": 50,
+        "t6texan2": 21
+      },
+      "latency8": {
+        "J3Cub": 50,
+        "c310": 50,
+        "t6texan2": 22
+      },
+      "noise2.0": {
+        "J3Cub": 50,
+        "c310": 50,
+        "t6texan2": 10
+      },
+      "noise4.0": {
+        "J3Cub": 50,
+        "c310": 50,
+        "t6texan2": 7
+      }
+    },
+    "memory8_v6rob_s2": {
+      "clean": {
+        "J3Cub": 50,
+        "c310": 50,
+        "t6texan2": 19
+      },
+      "latency4": {
+        "J3Cub": 50,
+        "c310": 50,
+        "t6texan2": 27
+      },
+      "latency6": {
+        "J3Cub": 50,
+        "c310": 50,
+        "t6texan2": 24
+      },
+      "latency8": {
+        "J3Cub": 50,
+        "c310": 50,
+        "t6texan2": 28
+      },
+      "noise2.0": {
+        "J3Cub": 50,
+        "c310": 49,
+        "t6texan2": 8
+      },
+      "noise4.0": {
+        "J3Cub": 50,
+        "c310": 49,
+        "t6texan2": 4
+      }
+    },
+    "memory8_v6rob_s3": {
+      "clean": {
+        "J3Cub": 50,
+        "c310": 50,
+        "t6texan2": 8
+      },
+      "latency4": {
+        "J3Cub": 50,
+        "c310": 50,
+        "t6texan2": 6
+      },
+      "latency6": {
+        "J3Cub": 50,
+        "c310": 50,
+        "t6texan2": 6
+      },
+      "latency8": {
+        "J3Cub": 50,
+        "c310": 50,
+        "t6texan2": 6
+      },
+      "noise2.0": {
+        "J3Cub": 38,
+        "c310": 50,
+        "t6texan2": 4
+      },
+      "noise4.0": {
+        "J3Cub": 36,
+        "c310": 50,
+        "t6texan2": 4
+      }
+    }
+  }
+}
