@@ -1,0 +1,98 @@
+{
+  "control": {
+    "train_planes": {
+      "c172p_rc": {
+        "recovered": 100,
+        "n": 100,
+        "outcomes": {
+          "recovered": 100
+        }
+      },
+      "c182": {
+        "recovered": 100,
+        "n": 100,
+        "outcomes": {
+          "recovered": 100
+        }
+      },
+      "pa28": {
+        "recovered": 100,
+        "n": 100,
+        "outcomes": {
+          "recovered": 100
+        }
+      },
+      "pc7": {
+        "recovered": 98,
+        "n": 100,
+        "outcomes": {
+          "recovered": 98,
+          "unrecoverable_attitude": 2
+        }
+      },
+      "p51d": {
+        "recovered": 95,
+        "n": 100,
+        "outcomes": {
+          "recovered": 95,
+          "crashed": 5
+        }
+      },
+      "DHC6": {
+        "recovered": 99,
+        "n": 100,
+        "outcomes": {
+          "recovered": 99,
+          "unrecoverable_attitude": 1
+        }
+      },
+      "Camel": {
+        "recovered": 44,
+        "n": 100,
+        "outcomes": {
+          "recovered": 44,
+          "unrecoverable_attitude": 56
+        }
+      }
+    },
+    "test_planes": {
+      "J3Cub": {
+        "recovered": 100,
+        "n": 100,
+        "outcomes": {
+          "recovered": 100
+        }
+      },
+      "c310": {
+        "recovered": 100,
+        "n": 100,
+        "outcomes": {
+          "recovered": 100
+        }
+      },
+      "t6texan2": {
+        "recovered": 52,
+        "n": 100,
+        "outcomes": {
+          "recovered": 52,
+          "crashed": 48
+        }
+      },
+      "L410": {
+        "recovered": 100,
+        "n": 100,
+        "outcomes": {
+          "recovered": 100
+        }
+      },
+      "wrightFlyer1903": {
+        "recovered": 99,
+        "n": 100,
+        "outcomes": {
+          "recovered": 99,
+          "unrecoverable_attitude": 1
+        }
+      }
+    }
+  }
+}

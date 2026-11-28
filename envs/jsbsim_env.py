@@ -73,6 +73,7 @@ class JSBSimEnv(gym.Env):
         airframe_dr=None,       # True or dict: randomise the airframe every reset
         servo_tau_s=0.0,        # first-order servo lag (s); 0 = off
         servo_rate_per_s=0.0,   # servo rate limit (normalised units/s); 0 = off
+        recovery_max_pitch_deg=None,   # None = old behaviour
     ):
         super().__init__()
 
@@ -132,7 +133,9 @@ class JSBSimEnv(gym.Env):
         # punished after already crossing it (added after eval showed 84%
         # of unrecoverable_attitude failures were pitch-driven, not bank).
         self.PITCH_SOFT_LIMIT_DEG = 55.0
-
+        self.recovery_max_pitch_deg = recovery_max_pitch_deg
+        if recovery_max_pitch_deg is not None:
+            self.PITCH_SOFT_LIMIT_DEG = float(recovery_max_pitch_deg)
 
     def _set_initial_conditions(self, departed=False):
         self.fdm.reset_to_initial_conditions(0)
@@ -375,6 +378,9 @@ class JSBSimEnv(gym.Env):
         in_recovery_zone = (
             abs(alpha) < RECOVERY_ALPHA_DEG and abs(phi) < np.deg2rad(RECOVERY_BANK_DEG)
         )
+
+        if self.recovery_max_pitch_deg is not None:
+            in_recovery_zone = in_recovery_zone and abs(theta) < np.deg2rad(self.recovery_max_pitch_deg)
 
         if self._was_departed and in_recovery_zone:
             self._recovery_streak += 1

@@ -1,0 +1,106 @@
+{
+  "control": {
+    "train_planes": {
+      "c172p_rc": {
+        "recovered": 94,
+        "n": 100,
+        "outcomes": {
+          "recovered": 94,
+          "truncated": 6
+        }
+      },
+      "c182": {
+        "recovered": 78,
+        "n": 100,
+        "outcomes": {
+          "recovered": 78,
+          "truncated": 22
+        }
+      },
+      "pa28": {
+        "recovered": 98,
+        "n": 100,
+        "outcomes": {
+          "recovered": 98,
+          "truncated": 2
+        }
+      },
+      "pc7": {
+        "recovered": 95,
+        "n": 100,
+        "outcomes": {
+          "recovered": 95,
+          "truncated": 3,
+          "unrecoverable_attitude": 2
+        }
+      },
+      "p51d": {
+        "recovered": 91,
+        "n": 100,
+        "outcomes": {
+          "recovered": 91,
+          "crashed": 9
+        }
+      },
+      "DHC6": {
+        "recovered": 80,
+        "n": 100,
+        "outcomes": {
+          "recovered": 80,
+          "truncated": 14,
+          "crashed": 5,
+          "unrecoverable_attitude": 1
+        }
+      },
+      "Camel": {
+        "recovered": 24,
+        "n": 100,
+        "outcomes": {
+          "unrecoverable_attitude": 75,
+          "recovered": 24,
+          "crashed": 1
+        }
+      }
+    },
+    "test_planes": {
+      "J3Cub": {
+        "recovered": 98,
+        "n": 100,
+        "outcomes": {
+          "recovered": 98,
+          "truncated": 2
+        }
+      },
+      "c310": {
+        "recovered": 92,
+        "n": 100,
+        "outcomes": {
+          "recovered": 92,
+          "crashed": 8
+        }
+      },
+      "t6texan2": {
+        "recovered": 17,
+        "n": 100,
+        "outcomes": {
+          "crashed": 83,
+          "recovered": 17
+        }
+      },
+      "L410": {
+        "recovered": 100,
+        "n": 100,
+        "outcomes": {
+          "recovered": 100
+        }
+      },
+      "wrightFlyer1903": {
+        "recovered": 100,
+        "n": 100,
+        "outcomes": {
+          "recovered": 100
+        }
+      }
+    }
+  }
+}
