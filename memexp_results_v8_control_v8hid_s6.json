@@ -1,0 +1,105 @@
+{
+  "control": {
+    "train_planes": {
+      "c172p_rc": {
+        "recovered": 94,
+        "n": 100,
+        "outcomes": {
+          "recovered": 94,
+          "crashed": 5,
+          "truncated": 1
+        }
+      },
+      "c182": {
+        "recovered": 99,
+        "n": 100,
+        "outcomes": {
+          "recovered": 99,
+          "crashed": 1
+        }
+      },
+      "pa28": {
+        "recovered": 99,
+        "n": 100,
+        "outcomes": {
+          "recovered": 99,
+          "crashed": 1
+        }
+      },
+      "pc7": {
+        "recovered": 97,
+        "n": 100,
+        "outcomes": {
+          "recovered": 97,
+          "crashed": 1,
+          "unrecoverable_attitude": 2
+        }
+      },
+      "p51d": {
+        "recovered": 99,
+        "n": 100,
+        "outcomes": {
+          "recovered": 99,
+          "crashed": 1
+        }
+      },
+      "DHC6": {
+        "recovered": 57,
+        "n": 100,
+        "outcomes": {
+          "recovered": 57,
+          "truncated": 42,
+          "crashed": 1
+        }
+      },
+      "Camel": {
+        "recovered": 51,
+        "n": 100,
+        "outcomes": {
+          "recovered": 51,
+          "unrecoverable_attitude": 48,
+          "crashed": 1
+        }
+      }
+    },
+    "test_planes": {
+      "J3Cub": {
+        "recovered": 100,
+        "n": 100,
+        "outcomes": {
+          "recovered": 100
+        }
+      },
+      "c310": {
+        "recovered": 100,
+        "n": 100,
+        "outcomes": {
+          "recovered": 100
+        }
+      },
+      "t6texan2": {
+        "recovered": 9,
+        "n": 100,
+        "outcomes": {
+          "crashed": 91,
+          "recovered": 9
+        }
+      },
+      "L410": {
+        "recovered": 99,
+        "n": 100,
+        "outcomes": {
+          "recovered": 99,
+          "crashed": 1
+        }
+      },
+      "wrightFlyer1903": {
+        "recovered": 100,
+        "n": 100,
+        "outcomes": {
+          "recovered": 100
+        }
+      }
+    }
+  }
+}
