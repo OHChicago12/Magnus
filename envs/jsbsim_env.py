@@ -126,8 +126,8 @@ class JSBSimEnv(gym.Env):
         # Shared thresholds between _check_termination and _compute_reward --
         # kept as instance attrs (not re-declared in each method) so a soft
         # reward penalty and the hard termination limit can't drift apart.
-        self.UNRECOVERABLE_BANK_DEG = 150.0
-        self.UNRECOVERABLE_PITCH_DEG = 95.0
+        self.UNRECOVERABLE_BANK_DEG = max(105.0, self.departed_bank_range_deg[1] + 15.0)
+        self.UNRECOVERABLE_PITCH_DEG = 70.0   # was 95
         # Soft barrier starts here, well before the hard limit, so the
         # policy gets pushed away from the edge instead of only being
         # punished after already crossing it (added after eval showed 84%
@@ -373,10 +373,20 @@ class JSBSimEnv(gym.Env):
         # sustained for RECOVERY_STREAK_STEPS consecutive steps -- a single
         # instant inside the safe zone (e.g. randomly passing through it
         # while still tumbling) does not count as recovery.
-        RECOVERY_STREAK_STEPS = 20  # ~1s at agent_hz=20
+        RECOVERY_STREAK_STEPS = 40
 
+        RECOVERY_PITCH_DEG = 25.0
+        RECOVERY_MIN_GAMMA_DEG = -10.0
+        RECOVERY_MAX_RATE = 0.5   # rad/s
+
+        gamma_deg = np.rad2deg(self.fdm["flight-path/gamma-rad"])
+        max_rate = float(np.max(np.abs(obs[3:6])))
         in_recovery_zone = (
-            abs(alpha) < RECOVERY_ALPHA_DEG and abs(phi) < np.deg2rad(RECOVERY_BANK_DEG)
+            abs(alpha) < RECOVERY_ALPHA_DEG
+            and abs(phi) < np.deg2rad(RECOVERY_BANK_DEG)
+            and abs(theta) < np.deg2rad(RECOVERY_PITCH_DEG)
+            and gamma_deg > RECOVERY_MIN_GAMMA_DEG
+            and max_rate < RECOVERY_MAX_RATE
         )
 
         if self.recovery_max_pitch_deg is not None:

@@ -1,0 +1,105 @@
+{
+  "control": {
+    "train_planes": {
+      "c172p_rc": {
+        "recovered": 28,
+        "n": 100,
+        "outcomes": {
+          "recovered": 28,
+          "truncated": 72
+        }
+      },
+      "c182": {
+        "recovered": 4,
+        "n": 100,
+        "outcomes": {
+          "truncated": 96,
+          "recovered": 4
+        }
+      },
+      "pa28": {
+        "recovered": 34,
+        "n": 100,
+        "outcomes": {
+          "truncated": 66,
+          "recovered": 34
+        }
+      },
+      "pc7": {
+        "recovered": 9,
+        "n": 100,
+        "outcomes": {
+          "unrecoverable_attitude": 20,
+          "recovered": 9,
+          "truncated": 71
+        }
+      },
+      "p51d": {
+        "recovered": 0,
+        "n": 100,
+        "outcomes": {
+          "crashed": 67,
+          "unrecoverable_attitude": 33
+        }
+      },
+      "DHC6": {
+        "recovered": 19,
+        "n": 100,
+        "outcomes": {
+          "recovered": 19,
+          "truncated": 81
+        }
+      },
+      "Camel": {
+        "recovered": 23,
+        "n": 100,
+        "outcomes": {
+          "unrecoverable_attitude": 76,
+          "recovered": 23,
+          "truncated": 1
+        }
+      }
+    },
+    "test_planes": {
+      "J3Cub": {
+        "recovered": 16,
+        "n": 100,
+        "outcomes": {
+          "recovered": 16,
+          "truncated": 84
+        }
+      },
+      "c310": {
+        "recovered": 19,
+        "n": 100,
+        "outcomes": {
+          "truncated": 77,
+          "recovered": 19,
+          "crashed": 4
+        }
+      },
+      "t6texan2": {
+        "recovered": 0,
+        "n": 100,
+        "outcomes": {
+          "unrecoverable_attitude": 100
+        }
+      },
+      "L410": {
+        "recovered": 100,
+        "n": 100,
+        "outcomes": {
+          "recovered": 100
+        }
+      },
+      "wrightFlyer1903": {
+        "recovered": 47,
+        "n": 100,
+        "outcomes": {
+          "truncated": 53,
+          "recovered": 47
+        }
+      }
+    }
+  }
+}

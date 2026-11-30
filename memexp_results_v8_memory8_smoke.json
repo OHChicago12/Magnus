@@ -2,101 +2,105 @@
   "memory8": {
     "train_planes": {
       "c172p_rc": {
+        "recovered": 5,
+        "n": 10,
+        "outcomes": {
+          "recovered": 5,
+          "crashed": 1,
+          "truncated": 4
+        }
+      },
+      "c182": {
+        "recovered": 1,
+        "n": 10,
+        "outcomes": {
+          "truncated": 7,
+          "crashed": 2,
+          "recovered": 1
+        }
+      },
+      "pa28": {
         "recovered": 9,
         "n": 10,
         "outcomes": {
           "recovered": 9,
-          "crashed": 1
-        }
-      },
-      "c182": {
-        "recovered": 7,
-        "n": 10,
-        "outcomes": {
-          "recovered": 7,
-          "crashed": 3
-        }
-      },
-      "pa28": {
-        "recovered": 10,
-        "n": 10,
-        "outcomes": {
-          "recovered": 10
+          "unrecoverable_attitude": 1
         }
       },
       "pc7": {
-        "recovered": 7,
+        "recovered": 0,
         "n": 10,
         "outcomes": {
-          "recovered": 7,
-          "crashed": 3
+          "unrecoverable_attitude": 9,
+          "crashed": 1
         }
       },
       "p51d": {
         "recovered": 0,
         "n": 10,
         "outcomes": {
-          "crashed": 8,
-          "unrecoverable_attitude": 2
+          "unrecoverable_attitude": 10
         }
       },
       "DHC6": {
-        "recovered": 8,
+        "recovered": 6,
         "n": 10,
         "outcomes": {
-          "recovered": 8,
-          "crashed": 2
+          "recovered": 6,
+          "truncated": 4
         }
       },
       "Camel": {
-        "recovered": 3,
+        "recovered": 2,
         "n": 10,
         "outcomes": {
-          "unrecoverable_attitude": 6,
+          "unrecoverable_attitude": 7,
           "crashed": 1,
-          "recovered": 3
+          "recovered": 2
         }
       }
     },
     "test_planes": {
       "J3Cub": {
-        "recovered": 8,
+        "recovered": 2,
         "n": 10,
         "outcomes": {
-          "recovered": 8,
-          "unrecoverable_attitude": 2
+          "unrecoverable_attitude": 7,
+          "recovered": 2,
+          "truncated": 1
         }
       },
       "c310": {
-        "recovered": 6,
+        "recovered": 5,
         "n": 10,
         "outcomes": {
-          "recovered": 6,
+          "recovered": 5,
+          "unrecoverable_attitude": 1,
           "crashed": 4
         }
       },
       "t6texan2": {
-        "recovered": 2,
+        "recovered": 0,
         "n": 10,
         "outcomes": {
-          "crashed": 8,
-          "recovered": 2
+          "unrecoverable_attitude": 10
         }
       },
       "L410": {
-        "recovered": 7,
+        "recovered": 5,
         "n": 10,
         "outcomes": {
-          "recovered": 7,
+          "truncated": 1,
+          "unrecoverable_attitude": 1,
+          "recovered": 5,
           "crashed": 3
         }
       },
       "wrightFlyer1903": {
-        "recovered": 3,
+        "recovered": 0,
         "n": 10,
         "outcomes": {
-          "unrecoverable_attitude": 7,
-          "recovered": 3
+          "unrecoverable_attitude": 10
         }
       }
     }

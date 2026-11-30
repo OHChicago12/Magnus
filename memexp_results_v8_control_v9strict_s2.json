@@ -1,0 +1,110 @@
+{
+  "control": {
+    "train_planes": {
+      "c172p_rc": {
+        "recovered": 39,
+        "n": 100,
+        "outcomes": {
+          "recovered": 39,
+          "truncated": 61
+        }
+      },
+      "c182": {
+        "recovered": 10,
+        "n": 100,
+        "outcomes": {
+          "truncated": 90,
+          "recovered": 10
+        }
+      },
+      "pa28": {
+        "recovered": 98,
+        "n": 100,
+        "outcomes": {
+          "recovered": 98,
+          "truncated": 1,
+          "unrecoverable_attitude": 1
+        }
+      },
+      "pc7": {
+        "recovered": 60,
+        "n": 100,
+        "outcomes": {
+          "recovered": 60,
+          "truncated": 37,
+          "unrecoverable_attitude": 3
+        }
+      },
+      "p51d": {
+        "recovered": 7,
+        "n": 100,
+        "outcomes": {
+          "crashed": 63,
+          "unrecoverable_attitude": 30,
+          "recovered": 7
+        }
+      },
+      "DHC6": {
+        "recovered": 29,
+        "n": 100,
+        "outcomes": {
+          "recovered": 29,
+          "truncated": 71
+        }
+      },
+      "Camel": {
+        "recovered": 14,
+        "n": 100,
+        "outcomes": {
+          "unrecoverable_attitude": 77,
+          "truncated": 9,
+          "recovered": 14
+        }
+      }
+    },
+    "test_planes": {
+      "J3Cub": {
+        "recovered": 74,
+        "n": 100,
+        "outcomes": {
+          "recovered": 74,
+          "truncated": 26
+        }
+      },
+      "c310": {
+        "recovered": 35,
+        "n": 100,
+        "outcomes": {
+          "truncated": 65,
+          "recovered": 35
+        }
+      },
+      "t6texan2": {
+        "recovered": 1,
+        "n": 100,
+        "outcomes": {
+          "unrecoverable_attitude": 95,
+          "crashed": 4,
+          "recovered": 1
+        }
+      },
+      "L410": {
+        "recovered": 98,
+        "n": 100,
+        "outcomes": {
+          "recovered": 98,
+          "crashed": 1,
+          "truncated": 1
+        }
+      },
+      "wrightFlyer1903": {
+        "recovered": 26,
+        "n": 100,
+        "outcomes": {
+          "recovered": 26,
+          "truncated": 74
+        }
+      }
+    }
+  }
+}

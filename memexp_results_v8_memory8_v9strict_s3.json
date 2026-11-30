@@ -1,0 +1,106 @@
+{
+  "memory8": {
+    "train_planes": {
+      "c172p_rc": {
+        "recovered": 78,
+        "n": 100,
+        "outcomes": {
+          "recovered": 78,
+          "truncated": 22
+        }
+      },
+      "c182": {
+        "recovered": 47,
+        "n": 100,
+        "outcomes": {
+          "truncated": 53,
+          "recovered": 47
+        }
+      },
+      "pa28": {
+        "recovered": 99,
+        "n": 100,
+        "outcomes": {
+          "recovered": 99,
+          "unrecoverable_attitude": 1
+        }
+      },
+      "pc7": {
+        "recovered": 76,
+        "n": 100,
+        "outcomes": {
+          "recovered": 76,
+          "truncated": 15,
+          "unrecoverable_attitude": 9
+        }
+      },
+      "p51d": {
+        "recovered": 0,
+        "n": 100,
+        "outcomes": {
+          "unrecoverable_attitude": 48,
+          "crashed": 52
+        }
+      },
+      "DHC6": {
+        "recovered": 64,
+        "n": 100,
+        "outcomes": {
+          "truncated": 36,
+          "recovered": 64
+        }
+      },
+      "Camel": {
+        "recovered": 1,
+        "n": 100,
+        "outcomes": {
+          "unrecoverable_attitude": 99,
+          "recovered": 1
+        }
+      }
+    },
+    "test_planes": {
+      "J3Cub": {
+        "recovered": 91,
+        "n": 100,
+        "outcomes": {
+          "recovered": 91,
+          "truncated": 9
+        }
+      },
+      "c310": {
+        "recovered": 67,
+        "n": 100,
+        "outcomes": {
+          "truncated": 32,
+          "recovered": 67,
+          "unrecoverable_attitude": 1
+        }
+      },
+      "t6texan2": {
+        "recovered": 2,
+        "n": 100,
+        "outcomes": {
+          "unrecoverable_attitude": 98,
+          "recovered": 2
+        }
+      },
+      "L410": {
+        "recovered": 100,
+        "n": 100,
+        "outcomes": {
+          "recovered": 100
+        }
+      },
+      "wrightFlyer1903": {
+        "recovered": 0,
+        "n": 100,
+        "outcomes": {
+          "truncated": 82,
+          "crashed": 17,
+          "unrecoverable_attitude": 1
+        }
+      }
+    }
+  }
+}
