@@ -1,0 +1,62 @@
+{
+  "baron": {
+    "checkpoints_noisy_baron_s0": {
+      "return_mean": -326.40765380859375,
+      "length_mean": 795.02,
+      "recovered": 32,
+      "outcomes": {
+        "timed_out": 17,
+        "recovered": 32,
+        "unrecoverable_attitude": 1
+      }
+    },
+    "checkpoints_noisy_baron_s1": {
+      "return_mean": -374.4669494628906,
+      "length_mean": 874.16,
+      "recovered": 31,
+      "outcomes": {
+        "timed_out": 19,
+        "recovered": 31
+      }
+    },
+    "checkpoints_noisy_baron_s2": {
+      "return_mean": -398.26287841796875,
+      "length_mean": 876.22,
+      "recovered": 31,
+      "outcomes": {
+        "timed_out": 19,
+        "recovered": 31
+      }
+    }
+  },
+  "nobaron": {
+    "checkpoints_noisy_nobaron_s0": {
+      "return_mean": -2605.146240234375,
+      "length_mean": 1825.12,
+      "recovered": 3,
+      "outcomes": {
+        "timed_out": 44,
+        "recovered": 3,
+        "unrecoverable_attitude": 3
+      }
+    },
+    "checkpoints_noisy_nobaron_s1": {
+      "return_mean": -429.7631530761719,
+      "length_mean": 897.72,
+      "recovered": 31,
+      "outcomes": {
+        "timed_out": 19,
+        "recovered": 31
+      }
+    },
+    "checkpoints_noisy_nobaron_s2": {
+      "return_mean": -606.902099609375,
+      "length_mean": 949.54,
+      "recovered": 37,
+      "outcomes": {
+        "timed_out": 13,
+        "recovered": 37
+      }
+    }
+  }
+}

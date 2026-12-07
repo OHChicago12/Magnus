@@ -1,0 +1,62 @@
+{
+  "baron": {
+    "checkpoints_camel_baron_s0": {
+      "return_mean": -68.18684387207031,
+      "length_mean": 56.64,
+      "recovered": 29,
+      "outcomes": {
+        "recovered": 29,
+        "unrecoverable_attitude": 21
+      }
+    },
+    "checkpoints_camel_baron_s1": {
+      "return_mean": -94.44322204589844,
+      "length_mean": 52.18,
+      "recovered": 25,
+      "outcomes": {
+        "recovered": 25,
+        "unrecoverable_attitude": 25
+      }
+    },
+    "checkpoints_camel_baron_s2": {
+      "return_mean": -102.36267852783203,
+      "length_mean": 93.24,
+      "recovered": 31,
+      "outcomes": {
+        "recovered": 31,
+        "unrecoverable_attitude": 19
+      }
+    }
+  },
+  "nobaron": {
+    "checkpoints_camel_nobaron_s0": {
+      "return_mean": -278.1347961425781,
+      "length_mean": 179.16,
+      "recovered": 28,
+      "outcomes": {
+        "recovered": 28,
+        "unrecoverable_attitude": 19,
+        "crashed": 1,
+        "timed_out": 2
+      }
+    },
+    "checkpoints_camel_nobaron_s1": {
+      "return_mean": -50.5468635559082,
+      "length_mean": 66.34,
+      "recovered": 32,
+      "outcomes": {
+        "recovered": 32,
+        "unrecoverable_attitude": 18
+      }
+    },
+    "checkpoints_camel_nobaron_s2": {
+      "return_mean": -59.6864013671875,
+      "length_mean": 60.7,
+      "recovered": 30,
+      "outcomes": {
+        "recovered": 30,
+        "unrecoverable_attitude": 20
+      }
+    }
+  }
+}

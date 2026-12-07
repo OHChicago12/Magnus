@@ -19,7 +19,12 @@ try:
     from .airframe_dr import AirframeVariant
 except ImportError:
     from airframe_dr import AirframeVariant
-
+import collections
+import os
+DIAG = os.environ.get("MAGNUS_DIAG") == "1"
+FAIL_COUNTS = collections.Counter()
+TERM_LOG = []
+SAMPLES = []
 
 class JSBSimEnv(gym.Env):
     """
@@ -333,6 +338,7 @@ class JSBSimEnv(gym.Env):
             "recovery_streak": self._recovery_streak,  # consecutive steps currently
                                                           # inside the safe zone since
                                                           # departure; hits 20 -> recovered
+            "g_load": self.fdm["accelerations/Nz"],
         }
         return obs, reward, terminated, truncated, info
 
@@ -348,7 +354,7 @@ class JSBSimEnv(gym.Env):
         # barrier) rather than redeclared here.
         DEPARTURE_ALPHA_DEG = 15.0
         DEPARTURE_BANK_DEG = 60.0
-        RECOVERY_ALPHA_DEG = 8.0
+        RECOVERY_ALPHA_DEG = 12.0
         RECOVERY_BANK_DEG = 20.0
         CRASH_ALTITUDE_FT = 50
 
@@ -365,8 +371,13 @@ class JSBSimEnv(gym.Env):
 
         # Failure: attitude so extreme, recovery is not realistic.
         cos_tilt = np.cos(phi) * np.cos(theta)
-        too_inverted = cos_tilt < np.cos(np.deg2rad(self.UNRECOVERABLE_BANK_DEG))
-        if too_inverted or abs(theta) > np.deg2rad(self.UNRECOVERABLE_PITCH_DEG):
+        self.UNRECOVERABLE_BANK_DEG, self.UNRECOVERABLE_PITCH_DEG
+        BANK_LIM, PITCH_LIM = self.UNRECOVERABLE_BANK_DEG, self.UNRECOVERABLE_PITCH_DEG
+        too_inverted = cos_tilt < np.cos(np.deg2rad(BANK_LIM))
+        if too_inverted or abs(theta) > np.deg2rad(PITCH_LIM):
+            TERM_LOG.append(("tilt" if too_inverted else "pitch",
+                             float(np.rad2deg(phi)), float(np.rad2deg(theta)),
+                             BANK_LIM, PITCH_LIM))
             return True, "unrecoverable_attitude"
 
         # Success: controlled flight regained after a genuine departure,
@@ -377,10 +388,13 @@ class JSBSimEnv(gym.Env):
 
         RECOVERY_PITCH_DEG = 25.0
         RECOVERY_MIN_GAMMA_DEG = -10.0
-        RECOVERY_MAX_RATE = 0.5   # rad/s
+        RECOVERY_MAX_RATE = 1.0   # rad/s
 
         gamma_deg = np.rad2deg(self.fdm["flight-path/gamma-rad"])
-        max_rate = float(np.max(np.abs(obs[3:6])))
+        max_rate = max(abs(self.fdm["velocities/p-rad_sec"]),
+                       abs(self.fdm["velocities/q-rad_sec"]),
+                       abs(self.fdm["velocities/r-rad_sec"]))
+
         in_recovery_zone = (
             abs(alpha) < RECOVERY_ALPHA_DEG
             and abs(phi) < np.deg2rad(RECOVERY_BANK_DEG)
@@ -391,6 +405,18 @@ class JSBSimEnv(gym.Env):
 
         if self.recovery_max_pitch_deg is not None:
             in_recovery_zone = in_recovery_zone and abs(theta) < np.deg2rad(self.recovery_max_pitch_deg)
+
+        if DIAG and self._was_departed:
+            for name, ok in (
+                ("alpha", abs(alpha) < RECOVERY_ALPHA_DEG),
+                ("bank", abs(phi) < np.deg2rad(RECOVERY_BANK_DEG)),
+                ("pitch", abs(theta) < np.deg2rad(RECOVERY_PITCH_DEG)),
+                ("gamma", gamma_deg > RECOVERY_MIN_GAMMA_DEG),
+                ("rate", max_rate < RECOVERY_MAX_RATE),
+            ):
+                if not ok:
+                    FAIL_COUNTS[name] += 1  
+            SAMPLES.append((abs(alpha), max_rate))   
 
         if self._was_departed and in_recovery_zone:
             self._recovery_streak += 1

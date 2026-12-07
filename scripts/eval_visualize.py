@@ -22,6 +22,7 @@ import json
 import os
 import sys
 from collections import defaultdict, deque
+import csv
 
 import numpy as np
 import matplotlib.pyplot as plt
@@ -37,6 +38,8 @@ sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 # --- Project-specific imports ---
 from envs.jsbsim_env import JSBSimEnv  # noqa: E402
 from envs.rc_env import RCEnv  # noqa: E402
+from baron.advisor import Baron  # noqa: E402
+from envs.baron_wrapper import BaronWrapper  # noqa: E402
 
 # Ray/RLlib is optional at import time so this file can be inspected/tested
 # without a full Ray install.
@@ -125,6 +128,8 @@ def rollout_episode(module, env, deterministic=True, max_steps=2000,
                  if obs_bias_rate > 0 else None)
     action_queue = None
     obs_queue = None
+    baron = Baron() if hasattr(env.unwrapped, "fdm") else None
+    baron_msgs = []
 
     for _ in range(max_steps):
         policy_obs = obs
@@ -156,6 +161,12 @@ def rollout_episode(module, env, deterministic=True, max_steps=2000,
             action = action_queue.popleft()
         obs, reward, terminated, truncated, info = env.step(action)
         total_reward += reward
+        if baron is not None:
+            f = env.unwrapped.fdm
+            baron_msgs.append(baron.update(
+                obs[0], obs[1], obs[2],
+                f["velocities/v-north-fps"], f["velocities/v-east-fps"],
+                f["velocities/v-down-fps"], info.get("g_load", 1.0)))        
 
         trace["roll"].append(np.rad2deg(obs[OBS_PHI_IDX]))
         trace["pitch"].append(np.rad2deg(obs[OBS_THETA_IDX]))
@@ -224,6 +235,7 @@ def rollout_episode(module, env, deterministic=True, max_steps=2000,
         ),
         "spawn_params": spawn_params,
         "unrecoverable_axis": unrecoverable_axis,
+        "baron": baron_msgs,
     }
 
 
@@ -279,12 +291,43 @@ def _print_unrecoverable_axis_breakdown(episodes):
         counts[ep["unrecoverable_axis"] or "unknown"] += 1
     print(f"  unrecoverable_attitude breakdown (of {len(unrec)}): {dict(counts)}")
 
+def _print_baron_summary(episodes):
+    """How often Baron warns, split by episode type."""
+    for label, subset in [("started departed", [e for e in episodes if e["started_departed"]]),
+                          ("normal start", [e for e in episodes if not e["started_departed"]])]:
+        msgs = [m for e in subset for m in e["baron"]]
+        if not msgs:
+            continue
+        n = len(msgs)
+        print(f"  baron ({label}): stall warning {sum(m['stall'] != 'ok' for m in msgs) / n:.0%} of steps, "
+              f"g warning {sum(m['g_status'] != 'ok' for m in msgs) / n:.0%}, "
+              f"wind trusted {sum(m['wind_trusted'] for m in msgs) / n:.0%}")
+        gs = np.array([m["g_load"] for m in msgs])
+        print(f"    g load: min {gs.min():.1f}, median {np.median(gs):.1f}, max {gs.max():.1f}")
+
+def _save_baron_log(results, out_dir):
+    """Write every Baron message from every episode to one CSV file."""
+    os.makedirs(out_dir, exist_ok=True)
+    path = os.path.join(out_dir, "baron_log.csv")
+    with open(path, "w", newline="") as fh:
+        w = csv.writer(fh)
+        w.writerow(["checkpoint", "episode", "step", "outcome", "started_departed",
+                    "true_alpha", "alpha_est", "alpha_band", "stall",
+                    "g_load", "g_status", "wind_trusted"])
+        for ck, res in results.items():
+            for ei, ep in enumerate(res["episodes"]):
+                for si, m in enumerate(ep["baron"]):
+                    w.writerow([ck, ei, si, ep["termination_reason"], ep["started_departed"],
+                                round(float(ep["trace"]["aoa"][si]), 2),
+                                round(m["alpha"], 2), round(m["alpha_band"], 2), m["stall"],
+                                round(m["g_load"], 2), m["g_status"], m["wind_trusted"]])
+    print(f"Saved Baron log to {path}")
 
 def evaluate_checkpoints(checkpoint_paths, n_episodes=10, seed=0, departed_start_prob=0.5,
                           aircraft="c172p", departed_alpha_range_deg=(16, 25),
                           departed_bank_range_deg=(0, 30), obs_noise=0.0, latency_steps=0,
                           obs_latency_steps=0,
-                          env_kwargs=None, obs_gain=None, obs_bias_deg=0.0, obs_bias_rate=0.0):
+                          env_kwargs=None, obs_gain=None, obs_bias_deg=0.0, obs_bias_rate=0.0, baron_obs=False):
     """Run n_episodes for each checkpoint. Returns {checkpoint_path: {...}}.
 
     departed_start_prob must match (or intentionally differ from) what the
@@ -312,6 +355,8 @@ def evaluate_checkpoints(checkpoint_paths, n_episodes=10, seed=0, departed_start
         # sensor-corruption settings only exist on RCEnv
         use_rc = any(k.startswith("vc_") or k == "smooth_coef" for k in env_args)
         env = RCEnv(env_args) if use_rc else JSBSimEnv(**env_args)
+        if baron_obs:
+            env = BaronWrapper(env)        
         rng = np.random.default_rng(seed)
         episodes = []
         for ep in range(n_episodes):
@@ -322,6 +367,7 @@ def evaluate_checkpoints(checkpoint_paths, n_episodes=10, seed=0, departed_start
                                             obs_gain=obs_gain,
                                             obs_bias_deg=obs_bias_deg,
                                             obs_bias_rate=obs_bias_rate))
+            
 
         outcome_counts = defaultdict(int)
         started_departed_count = 0
@@ -394,6 +440,7 @@ def evaluate_checkpoints(checkpoint_paths, n_episodes=10, seed=0, departed_start
 
         _print_correlation_breakdown(episodes)
         _print_unrecoverable_axis_breakdown(episodes)
+        _print_baron_summary(episodes)
 
         algo.stop()
         env.close()
@@ -559,6 +606,8 @@ def main():
                          help="Preset for the c172p_rc airframe (use with --aircraft c172p_rc)")
     parser.add_argument('--baseline', choices=['zero'], default=None,
                         help='Ignore the policy and send zero actions')
+    parser.add_argument("--baron-obs", action="store_true",
+                        help="Evaluate a checkpoint trained with --baron (13-value observation)")
     args = parser.parse_args()
     globals()['BASELINE'] = args.baseline
     env_kwargs = json.loads(args.env_kwargs)
@@ -592,8 +641,10 @@ def main():
         obs_gain=obs_gain,
         obs_bias_deg=args.obs_bias_deg,
         obs_bias_rate=args.obs_bias_rate,
+        baron_obs=args.baron_obs,
     )
     plot_comparison(results, out_dir=args.out)
+    _save_baron_log(results, args.out)
     if args.bank_sign_analysis:
         plot_bank_sign_comparison(results, out_dir=args.out)
 

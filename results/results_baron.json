@@ -1,0 +1,11 @@
+{
+  "eval": {
+    "return_mean": 6.614650249481201,
+    "return_std": 42.704071044921875,
+    "episode_length_mean": 142.76,
+    "episodes": 50,
+    "outcomes": {
+      "recovered": 50
+    }
+  }
+}

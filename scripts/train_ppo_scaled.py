@@ -24,6 +24,7 @@ sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 from ray.rllib.algorithms.ppo import PPOConfig
 from ray.rllib.algorithms.algorithm import Algorithm
 from envs.jsbsim_env import JSBSimEnv
+from envs.baron_wrapper import BaronWrapper, NoisyObs
 
 N_ITERATIONS = 300
 NUM_ENV_RUNNERS = 8
@@ -43,6 +44,16 @@ class RLlibJSBSimEnv(JSBSimEnv):
             departed_start_prob=config.get("departed_start_prob", 0.0),
         )
 
+class RLlibBaronEnv(BaronWrapper):
+    def __init__(self, config=None):
+        super().__init__(RLlibJSBSimEnv(config),
+                         noise_std=(config or {}).get("noise_std", 0.0))
+
+class RLlibNoisyEnv(NoisyObs):
+    def __init__(self, config=None):
+        super().__init__(RLlibJSBSimEnv(config),
+                         noise_std=(config or {}).get("noise_std", 0.0))
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument(
@@ -60,6 +71,23 @@ def main():
              "Use a fresh directory (e.g. checkpoints_v2) when the reward "
              "function or env changed, so old and new checkpoints don't mix."
     )
+
+    parser.add_argument(
+        "--baron", action="store_true",
+        help="Train with Baron's 4 extra values in the observation (13 total)"
+    )
+
+    parser.add_argument(
+        "--seed", type=int, default=None,
+        help="Random seed for this training run"
+    )
+
+    parser.add_argument("--noise", type=float, default=0.0,
+                        help="Sensor noise as a fraction of each input's range")    
+
+    parser.add_argument("--aircraft", default="c172p",
+                        help="JSBSim aircraft name")    
+
     args = parser.parse_args()
     # RLlib's save() hands the path to pyarrow, which rejects relative paths
     # ("URI has empty scheme"), so resolve it to an absolute path first.
@@ -73,8 +101,12 @@ def main():
     else:
         config = (
             PPOConfig()
-            .environment(RLlibJSBSimEnv, env_config={"departed_start_prob": 0.5})
+            .environment(RLlibBaronEnv if args.baron else RLlibNoisyEnv,
+                         env_config={"departed_start_prob": 0.5, "noise_std": args.noise,
+                                     "aircraft": args.aircraft})
             .env_runners(num_env_runners=NUM_ENV_RUNNERS)
+            .env_runners(num_env_runners=NUM_ENV_RUNNERS)
+            .debugging(seed=args.seed)
         )
         algo = config.build_algo()
         start_iter = 0
